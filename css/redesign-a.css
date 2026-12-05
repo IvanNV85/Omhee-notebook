@@ -1,0 +1,532 @@
+/* ==========================================================================
+   SỔ OHMEE — PHƯƠNG ÁN A: CLEAN FRANCHISE FUNNEL
+   Unified Design Tokens, Responsive Navigation, & Polished Component System
+   ========================================================================== */
+
+:root {
+  --red: #d91424;
+  --red-dark: #a60d1a;
+  --soft: #fff5f5;
+  --bg: #fffdfb;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --line: #f1e4e4;
+  --border-neutral: #e2e8f0;
+  --text: #17212d;
+  --muted: #5a6573;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 18px 40px rgba(23, 33, 45, 0.08);
+  --shadow-red: 0 10px 24px rgba(217, 20, 36, 0.2);
+  --transition: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .brand .t1, .btn {
+  font-family: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.container {
+  width: min(1200px, calc(100% - 36px));
+}
+
+/* ================= TOPBAR & MOBILE MENU ================= */
+.topbar {
+  background: rgba(255, 253, 251, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar .wrap {
+  padding: 12px 0;
+  gap: 16px;
+}
+
+.brand img {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+}
+
+.brand .t1 {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+
+.brand .t2 {
+  font-size: 10px;
+  letter-spacing: 0.9px;
+}
+
+.nav {
+  gap: 20px;
+}
+
+.nav a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 6px 2px;
+  position: relative;
+  transition: color var(--transition);
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--red);
+}
+
+.nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--red);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--border-neutral);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 18px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.mobile-drawer.open {
+  display: flex;
+}
+
+.mobile-drawer a {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mobile-drawer a:hover,
+.mobile-drawer a.active {
+  background: var(--soft);
+  color: var(--red);
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--red);
+  color: #fff;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-red);
+  transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+  background: var(--red-dark);
+  transform: translateY(-1px);
+}
+
+.btn.alt {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-neutral);
+  box-shadow: none;
+}
+
+.btn.alt:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--soft);
+}
+
+.btn.ghost {
+  background: var(--soft);
+  color: var(--red-dark);
+  border: 1px solid #fecdd3;
+  box-shadow: none;
+}
+
+.btn.ghost:hover {
+  background: #ffe4e6;
+}
+
+/* ================= HERO (CLEAN FUNNEL) ================= */
+.hero {
+  padding: 44px 0 28px;
+}
+
+.hero-grid {
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-main {
+  background: transparent;
+  color: var(--text);
+  padding: 8px 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.hero-main::before {
+  display: none;
+}
+
+.hero-main .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--soft);
+  color: var(--red);
+  border: 1px solid #fecdd3;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero-main h1 {
+  font-size: clamp(30px, 3.8vw, 46px);
+  line-height: 1.14;
+  letter-spacing: -0.9px;
+  margin: 0 0 14px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.hero-main h1 span {
+  color: var(--red);
+}
+
+.hero-main .keymessage {
+  font-size: clamp(16px, 1.6vw, 19px);
+  font-weight: 700;
+  color: var(--red-dark);
+  border-left: 3px solid var(--red);
+  padding-left: 14px;
+  margin: 14px 0 16px;
+}
+
+.hero-main p {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 0 0 24px;
+  max-width: 540px;
+  line-height: 1.65;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-side {
+  display: block;
+}
+
+.showcase {
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+  overflow: hidden;
+  min-height: 370px;
+}
+
+.showcase .slide img {
+  height: 370px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.showcase figcaption {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  border-radius: 14px;
+  padding: 12px 16px;
+  border: 1px solid rgba(241, 228, 228, 0.8);
+}
+
+.showcase figcaption small {
+  color: var(--muted);
+}
+
+/* ================= SINGLE STATS STRIP ================= */
+.brand-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin: 8px auto 12px;
+  box-shadow: 0 6px 24px rgba(23, 33, 45, 0.04);
+}
+
+.brand-strip > div {
+  padding: 4px 8px;
+}
+
+.brand-strip b {
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--red);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.brand-strip span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ================= SECTIONS & ABOUT ================= */
+.section {
+  padding: 52px 0;
+  scroll-margin-top: 88px;
+}
+
+.sec-head h2 {
+  font-size: clamp(24px, 2.8vw, 32px);
+  letter-spacing: -0.5px;
+  margin: 6px 0 8px;
+}
+
+.tag {
+  background: var(--soft);
+  color: var(--red);
+  border: 1px solid #fecdd3;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.about-ohmee {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(23, 33, 45, 0.04);
+}
+
+.about-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+/* ================= 3-PHASE FUNNEL HUB ================= */
+.funnel-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.phase-col {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 6px 22px rgba(23, 33, 45, 0.03);
+}
+
+.phase-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.phase-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--soft);
+  color: var(--red);
+  font-weight: 800;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.phase-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hub-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  background: var(--surface-subtle);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  min-height: 0;
+  transition: transform var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.hub-card:hover {
+  transform: translateY(-2px);
+  background: var(--soft);
+  border-color: #fecdd3;
+}
+
+.hub-card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 2px;
+  color: var(--text);
+}
+
+.hub-card p {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.hub-num {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.hub-arrow {
+  font-size: 18px;
+}
+
+/* ================= FOOTER & ICONS ================= */
+.footer-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.contacts .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-neutral);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.pill-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--red);
+  flex-shrink: 0;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .hero-grid,
+  .funnel-phases {
+    grid-template-columns: 1fr;
+  }
+  .brand-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .topbar-actions .btn {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+  .showcase,
+  .showcase .slide img {
+    min-height: 260px;
+    height: 260px;
+  }
+  .brand-strip {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 16px;
+  }
+}

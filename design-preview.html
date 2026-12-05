@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duyệt Thiết Kế Sổ OHMEE – 3 Phương Án UI/UX</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bar-bg: #0f172a;
+      --bar-border: #1e293b;
+      --bar-text: #f8fafc;
+      --bar-muted: #94a3b8;
+      --ohmee-red: #d91424;
+      --ohmee-red-dark: #a60d1a;
+      --transition: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: #e2e8f0;
+      color: #17212d;
+      line-height: 1.5;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ================= REVIEW CONTROL BAR ================= */
+    .review-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bar-bg);
+      color: var(--bar-text);
+      border-bottom: 1px solid var(--bar-border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.25);
+    }
+    .review-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .review-badge {
+      background: rgba(217, 20, 36, 0.2);
+      color: #fda4af;
+      border: 1px solid rgba(253, 164, 175, 0.3);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .review-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .review-tabs {
+      display: flex;
+      gap: 6px;
+      background: #1e293b;
+      padding: 4px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+    .review-tab {
+      border: 0;
+      background: transparent;
+      color: var(--bar-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background var(--transition), color var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .review-tab:hover { color: #fff; }
+    .review-tab.active {
+      background: var(--ohmee-red);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(217, 20, 36, 0.35);
+    }
+    .viewport-switch {
+      display: flex;
+      gap: 4px;
+      background: #1e293b;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .vp-btn {
+      border: 0;
+      background: transparent;
+      color: var(--bar-muted);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .vp-btn.active {
+      background: #334155;
+      color: #fff;
+    }
+
+    /* Info banner below bar */
+    .option-meta {
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 13px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #334155;
+    }
+    .option-meta strong { color: #fff; }
+    .meta-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .meta-pill {
+      background: rgba(255,255,255,0.08);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+
+    /* Preview Canvas Container */
+    .canvas-wrap {
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      transition: padding var(--transition);
+    }
+    .preview-frame {
+      width: 100%;
+      max-width: 1360px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+      background: #fff;
+      transition: max-width 300ms ease;
+    }
+    .preview-frame.mobile-mode {
+      max-width: 410px;
+      border: 10px solid #0f172a;
+      border-radius: 34px;
+    }
+
+    .opt-panel { display: none; }
+    .opt-panel.active { display: block; }
+
+    /* Shared helpers */
+    .svg-icon { width: 18px; height: 18px; flex-shrink: 0; }
+    .svg-icon-lg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    /* ============================================================
+       PHƯƠNG ÁN A: CLEAN FRANCHISE FUNNEL
+    ============================================================ */
+    .pa {
+      --pa-bg: #fffdfb;
+      --pa-surface: #ffffff;
+      --pa-soft: #fff5f5;
+      --pa-line: #f1e4e4;
+      --pa-text: #17212d;
+      --pa-muted: #5a6573;
+      --pa-red: #d91424;
+      --pa-red-dark: #a60d1a;
+      background: var(--pa-bg);
+      color: var(--pa-text);
+      font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+    }
+    .pa-container {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+    .pa-header {
+      background: rgba(255, 253, 251, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--pa-line);
+      padding: 14px 0;
+    }
+    .pa-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .pa-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pa-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .pa-brand .t1 { font-weight: 800; font-size: 18px; letter-spacing: -0.3px; }
+    .pa-brand .t2 { font-size: 11px; color: var(--pa-muted); text-transform: uppercase; letter-spacing: 0.8px; }
+    .pa-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .pa-nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--pa-muted);
+      transition: color var(--transition);
+    }
+    .pa-nav a:hover, .pa-nav a.active { color: var(--pa-red); }
+    .pa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      background: var(--pa-red);
+      color: #fff;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+    .pa-btn:hover {
+      background: var(--pa-red-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(217, 20, 36, 0.22);
+    }
+    .pa-btn.ghost {
+      background: #fff;
+      color: var(--pa-text);
+      border-color: #e2e8f0;
+    }
+    .pa-btn.ghost:hover {
+      border-color: var(--pa-red);
+      color: var(--pa-red);
+      box-shadow: none;
+    }
+
+    .pa-hero {
+      padding: 48px 0 36px;
+    }
+    .pa-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .pa-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pa-soft);
+      color: var(--pa-red);
+      border: 1px solid #fecdd3;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .pa-hero h1 {
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      margin: 0 0 14px;
+      font-weight: 800;
+    }
+    .pa-hero h1 span { color: var(--pa-red); }
+    .pa-hero-sub {
+      font-size: 16px;
+      color: var(--pa-muted);
+      margin: 0 0 24px;
+      max-width: 540px;
+      line-height: 1.65;
+    }
+    .pa-hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pa-showcase {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(23, 33, 45, 0.12);
+      border: 1px solid var(--pa-line);
+      background: #fff;
+    }
+    .pa-showcase img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+    }
+    .pa-showcase-cap {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 12px 16px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .pa-showcase-cap strong { display: block; color: var(--pa-text); }
+    .pa-showcase-cap span { color: var(--pa-muted); font-size: 12px; }
+
+    /* Single clean stats strip */
+    .pa-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      background: #fff;
+      border: 1px solid var(--pa-line);
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 44px;
+    }
+    .pa-stat b {
+      display: block;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--pa-red);
+      letter-spacing: -0.5px;
+    }
+    .pa-stat span { font-size: 13px; color: var(--pa-muted); }
+
+    /* Funnel 3 phases */
+    .pa-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .pa-section-head h2 {
+      font-size: 26px;
+      margin: 0 0 6px;
+      letter-spacing: -0.4px;
+    }
+    .pa-section-head p { margin: 0; color: var(--pa-muted); font-size: 14px; }
+
+    .pa-phases {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding-bottom: 52px;
+    }
+    .pa-phase-col {
+      background: #fff;
+      border: 1px solid var(--pa-line);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pa-phase-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .pa-phase-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--pa-soft);
+      color: var(--pa-red);
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+    .pa-phase-title h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .pa-tool-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid transparent;
+      transition: border-color var(--transition), background var(--transition);
+      text-align: left;
+    }
+    .pa-tool-item:hover {
+      background: #fff5f5;
+      border-color: #fecdd3;
+    }
+    .pa-tool-item strong { display: block; font-size: 14px; margin-bottom: 2px; }
+    .pa-tool-item small { display: block; font-size: 12px; color: var(--pa-muted); }
+
+    /* ============================================================
+       PHƯƠNG ÁN B: APP-LIKE WORKSPACE
+    ============================================================ */
+    .pb {
+      --pb-bg: #f4f6f9;
+      --pb-sidebar: #ffffff;
+      --pb-red: #d91424;
+      --pb-text: #0f172a;
+      --pb-muted: #64748b;
+      --pb-border: #e2e8f0;
+      background: var(--pb-bg);
+      color: var(--pb-text);
+      font-family: 'Inter', 'Be Vietnam Pro', sans-serif;
+    }
+    .pb-shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 760px;
+    }
+    .pb-sidebar {
+      background: var(--pb-sidebar);
+      border-right: 1px solid var(--pb-border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .pb-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 8px;
+    }
+    .pb-logo img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+    .pb-logo b { font-size: 16px; display: block; }
+    .pb-logo span { font-size: 11px; color: var(--pb-muted); }
+
+    .pb-progress-box {
+      background: #fff5f5;
+      border: 1px solid #fecdd3;
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .pb-progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #9f1239;
+      margin-bottom: 8px;
+    }
+    .pb-progress-bar {
+      height: 6px;
+      background: #ffe4e6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .pb-progress-bar i {
+      display: block;
+      width: 50%;
+      height: 100%;
+      background: var(--pb-red);
+      border-radius: 999px;
+    }
+
+    .pb-nav-group { display: flex; flex-direction: column; gap: 4px; }
+    .pb-nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #94a3b8;
+      padding: 4px 10px;
+    }
+    .pb-nav-btn {
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background var(--transition), color var(--transition);
+    }
+    .pb-nav-btn:hover { background: #f1f5f9; color: var(--pb-text); }
+    .pb-nav-btn.active {
+      background: #fff1f2;
+      color: var(--pb-red);
+      font-weight: 700;
+    }
+
+    .pb-main {
+      display: flex;
+      flex-direction: column;
+    }
+    .pb-topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--pb-border);
+      padding: 14px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pb-breadcrumb { font-size: 13px; color: var(--pb-muted); }
+    .pb-breadcrumb strong { color: var(--pb-text); }
+    .pb-content { padding: 24px 26px; display: flex; flex-direction: column; gap: 20px; }
+    .pb-welcome {
+      background: linear-gradient(125deg, #1e293b 0%, #0f172a 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .pb-welcome h2 { margin: 0 0 6px; font-size: 22px; }
+    .pb-welcome p { margin: 0; color: #cbd5e1; font-size: 14px; max-width: 540px; }
+
+    .pb-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .pb-kpi {
+      background: #fff;
+      border: 1px solid var(--pb-border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .pb-kpi span { font-size: 12px; color: var(--pb-muted); display: block; }
+    .pb-kpi strong { font-size: 22px; font-weight: 800; color: var(--pb-text); margin-top: 4px; display: block; }
+
+    .pb-workspace-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 18px;
+    }
+    .pb-card {
+      background: #fff;
+      border: 1px solid var(--pb-border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .pb-card h3 { margin: 0 0 14px; font-size: 16px; }
+    .pb-model-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .pb-model-mini {
+      border: 1px solid var(--pb-border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .pb-model-mini img { width: 100%; height: 100px; object-fit: cover; }
+    .pb-model-mini div { padding: 10px; }
+    .pb-model-mini b { font-size: 14px; display: block; }
+    .pb-model-mini small { font-size: 12px; color: var(--pb-muted); }
+
+    .pb-sim-row { display: flex; flex-direction: column; gap: 12px; }
+    .pb-sim-box {
+      background: #fff5f5;
+      border: 1px solid #fecdd3;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .pb-sim-box span { font-size: 12px; color: #9f1239; display: block; }
+    .pb-sim-box strong { font-size: 22px; color: var(--pb-red); }
+
+    /* ============================================================
+       PHƯƠNG ÁN C: WARM RETAIL & CAFÉ EDITORIAL
+    ============================================================ */
+    .pc {
+      --pc-bg: #fef7ed;
+      --pc-card: #ffffff;
+      --pc-amber: #92400e;
+      --pc-amber-soft: #fef3c7;
+      --pc-red: #c81e2b;
+      --pc-text: #451a03;
+      --pc-muted: #78553a;
+      --pc-border: #f3dcc4;
+      background: var(--pc-bg);
+      color: var(--pc-text);
+      font-family: 'Nunito Sans', 'Be Vietnam Pro', sans-serif;
+    }
+    .pc-container { width: min(1160px, calc(100% - 36px)); margin: 0 auto; }
+    .pc-header {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--pc-border);
+    }
+    .pc-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .pc-brand { display: flex; align-items: center; gap: 12px; }
+    .pc-brand img { width: 46px; height: 46px; border-radius: 14px; object-fit: cover; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(146, 64, 14, 0.12); }
+    .pc-brand b { font-size: 18px; font-weight: 800; display: block; }
+    .pc-brand span { font-size: 12px; color: var(--pc-muted); }
+    .pc-nav { display: flex; gap: 20px; }
+    .pc-nav a { font-size: 14px; font-weight: 700; color: var(--pc-muted); }
+    .pc-nav a:hover { color: var(--pc-red); }
+    .pc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pc-red);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 0;
+      box-shadow: 0 6px 18px rgba(200, 30, 43, 0.22);
+    }
+    .pc-btn.warm {
+      background: var(--pc-amber-soft);
+      color: var(--pc-amber);
+      box-shadow: none;
+      border: 1px solid #fde68a;
+    }
+
+    .pc-hero {
+      padding: 44px 0 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .pc-tag {
+      display: inline-block;
+      background: var(--pc-amber-soft);
+      color: var(--pc-amber);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .pc-hero h1 {
+      font-size: clamp(28px, 3.5vw, 42px);
+      line-height: 1.18;
+      margin: 0 0 14px;
+      font-weight: 800;
+    }
+    .pc-hero p {
+      font-size: 16px;
+      color: var(--pc-muted);
+      margin: 0 0 22px;
+      line-height: 1.65;
+    }
+    .pc-photo-collage {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 12px;
+    }
+    .pc-photo-collage img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 22px;
+      border: 3px solid #fff;
+      box-shadow: 0 14px 30px rgba(120, 53, 15, 0.12);
+    }
+    .pc-photo-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+    }
+    .pc-photo-stack img { height: 144px; }
+
+    .pc-models {
+      padding: 20px 0 52px;
+    }
+    .pc-models-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .pc-models-head h2 { margin: 0; font-size: 26px; font-weight: 800; }
+    .pc-models-head p { margin: 4px 0 0; color: var(--pc-muted); font-size: 14px; }
+    .pc-model-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .pc-model-card {
+      background: #fff;
+      border: 1px solid var(--pc-border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform var(--transition);
+    }
+    .pc-model-card:hover { transform: translateY(-4px); }
+    .pc-model-card img { width: 100%; height: 160px; object-fit: cover; }
+    .pc-model-body { padding: 16px; }
+    .pc-model-body h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+    .pc-model-body p { margin: 0 0 12px; font-size: 13px; color: var(--pc-muted); }
+    .pc-model-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pc-amber);
+      background: var(--pc-amber-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    /* Responsive inside preview & mobile-mode class */
+    @media (max-width: 960px) {
+      .pa-hero-grid, .pa-phases, .pb-shell, .pb-workspace-grid, .pc-hero, .pc-model-grid {
+        grid-template-columns: 1fr;
+      }
+      .pa-stats, .pb-kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .pa-nav, .pc-nav { display: none; }
+    }
+    .preview-frame.mobile-mode .pa-hero-grid,
+    .preview-frame.mobile-mode .pa-phases,
+    .preview-frame.mobile-mode .pb-shell,
+    .preview-frame.mobile-mode .pb-workspace-grid,
+    .preview-frame.mobile-mode .pb-model-list,
+    .preview-frame.mobile-mode .pc-hero,
+    .preview-frame.mobile-mode .pc-model-grid,
+    .preview-frame.mobile-mode .pc-photo-collage {
+      grid-template-columns: 1fr;
+    }
+    .preview-frame.mobile-mode .pa-stats,
+    .preview-frame.mobile-mode .pb-kpi-row {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .preview-frame.mobile-mode .pa-nav,
+    .preview-frame.mobile-mode .pc-nav {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP REVIEW BAR -->
+  <header class="review-bar">
+    <div class="review-brand">
+      <span class="review-badge">Design Review</span>
+      <span class="review-title">Sổ OHMEE – So sánh 3 phương án UI/UX</span>
+    </div>
+
+    <div class="review-tabs" role="tablist" aria-label="Chọn phương án thiết kế">
+      <button class="review-tab active" role="tab" aria-selected="true" data-opt="a">
+        Phương án A · Clean Funnel
+      </button>
+      <button class="review-tab" role="tab" aria-selected="false" data-opt="b">
+        Phương án B · App Workspace
+      </button>
+      <button class="review-tab" role="tab" aria-selected="false" data-opt="c">
+        Phương án C · Warm Café
+      </button>
+    </div>
+
+    <div class="viewport-switch" aria-label="Chế độ xem">
+      <button class="vp-btn active" data-vp="desktop" title="Xem màn hình máy tính">Desktop</button>
+      <button class="vp-btn" data-vp="mobile" title="Xem màn hình điện thoại">Mobile</button>
+    </div>
+  </header>
+
+  <div class="option-meta" id="optionMeta">
+    <div>
+      <strong id="metaTitle">Phương án A: Clean Franchise Funnel</strong> —
+      <span id="metaDesc">Nền sáng sạch, giữ Đỏ OHMEE làm điểm nhấn, gom 10 công cụ theo 3 giai đoạn hành trình nhà đầu tư.</span>
+    </div>
+    <div class="meta-pills" id="metaPills">
+      <span class="meta-pill">Font: Be Vietnam Pro</span>
+      <span class="meta-pill">Màu: #FFFDFB + #D91424</span>
+      <span class="meta-pill">Không lặp số liệu</span>
+    </div>
+  </div>
+
+  <main class="canvas-wrap">
+    <div class="preview-frame" id="previewFrame">
+
+      <!-- ======================================================
+           PHƯƠNG ÁN A: CLEAN FRANCHISE FUNNEL
+      ====================================================== -->
+      <section class="opt-panel active pa" id="opt-a">
+        <header class="pa-header">
+          <div class="pa-container pa-header-inner">
+            <div class="pa-brand">
+              <img src="assets/images/brand-logo.webp" alt="OHMEE logo" />
+              <div>
+                <div class="t1">SỔ OHMEE</div>
+                <div class="t2">Digital Franchise Companion</div>
+              </div>
+            </div>
+            <nav class="pa-nav">
+              <a class="active" href="#a-hero">Trang chủ</a>
+              <a href="#a-tools">Công cụ</a>
+              <a href="#a-tools">Business Coach</a>
+              <a href="#a-tools">Mô hình</a>
+              <a href="#a-tools">Quản trị</a>
+            </nav>
+            <a class="pa-btn" href="#a-tools">Mở sổ của tôi</a>
+          </div>
+        </header>
+
+        <div class="pa-container">
+          <div class="pa-hero" id="a-hero">
+            <div class="pa-hero-grid">
+              <div>
+                <div class="pa-eyebrow">OHMEE × BEEOK · Cổng đồng hành nhượng quyền</div>
+                <h1>Mở Sổ OHMEE – <span>Vững vàng làm chủ</span></h1>
+                <p class="pa-hero-sub">
+                  Đánh giá mức độ sẵn sàng, so sánh 4 mô hình cửa hàng, mô phỏng tài chính minh họa và học vận hành từng bước cùng Business Coach.
+                </p>
+                <div class="pa-hero-actions">
+                  <a class="pa-btn" href="#a-tools">
+                    Khám phá 3 bước đầu tư
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </a>
+                  <a class="pa-btn ghost" href="#a-tools">Học cùng Business Coach</a>
+                </div>
+              </div>
+
+              <div class="pa-showcase">
+                <img src="assets/images/showcase-cafe-facade.webp" alt="Mặt tiền OHMEE Café" />
+                <div class="pa-showcase-cap">
+                  <div>
+                    <strong>Mặt tiền OHMEE Café</strong>
+                    <span>Suất đầu tư tham chiếu ~1,85 tỷ đồng (chưa VAT)</span>
+                  </div>
+                  <span style="color:#d91424;font-weight:700;">1 / 9</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pa-stats">
+            <div class="pa-stat"><b>40.000+</b><span>Cửa hàng Meiyijia</span></div>
+            <div class="pa-stat"><b>2.530+</b><span>SKU toàn hệ thống</span></div>
+            <div class="pa-stat"><b>4 Mô hình</b><span>GO · Express · Café · Mart</span></div>
+            <div class="pa-stat"><b>10 Bước</b><span>Lộ trình nhượng quyền</span></div>
+          </div>
+
+          <div id="a-tools">
+            <div class="pa-section-head">
+              <div>
+                <h2>Hành trình công cụ theo 3 giai đoạn</h2>
+                <p>Không còn 10 ô rời rạc hay lẻ hàng — mọi công cụ được sắp xếp đúng thứ tự nhà đầu tư cần.</p>
+              </div>
+            </div>
+
+            <div class="pa-phases">
+              <div class="pa-phase-col">
+                <div class="pa-phase-title">
+                  <span class="pa-phase-badge">1</span>
+                  <h3>Hiểu nền tảng</h3>
+                </div>
+                <a class="pa-tool-item" href="#a-tools">
+                  <div><strong>Kiến thức nhượng quyền</strong><small>Nền tảng bán lẻ &amp; F&amp;B cho người mới</small></div>
+                  <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#d91424" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </a>
+                <a class="pa-tool-item" href="#a-tools">
+                  <div><strong>Business Coach</strong><small>Bài học, bài tập &amp; đăng ký Offline</small></div>
+                  <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#d91424" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </a>
+                <a class="pa-tool-item" href="#a-tools">
+                  <div><strong>Về Sổ OHMEE</strong><small>4 giá trị cốt lõi &amp; câu hỏi thường gặp</small></div>
+                  <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#d91424" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </a>
+              </div>
+
+              <div class="pa-phase-col">
+                <div class="pa-phase-title">
+                  <span class="pa-phase-badge">2</span>
+                  <h3>Đánh giá &amp; Tài chính</h3>
+                </div>
+                <a class="pa-tool-item" href="#a-tools">
+                  <div><strong>Đánh giá đầu tư</strong><small>Chấm điểm nguồn lực &amp; gợi ý mô hình</small></div>
+                  <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#d91424" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </a>
+                <a class="pa-tool-item" href="#a-tools">
+                  <div><strong>So sánh 4 mô hình</strong><small>GO, Express, Café và Mart</small></div>
+                  <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#d91424" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </a>
+                <a class="pa-tool-item" href="#a-tools">
+                  <div><strong>Công cụ tài chính</strong><small>Ước tính doanh số, tiền thuê &amp; hoàn vốn</small></div>
+                  <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#d91424" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </a>
+              </div>
+
+              <div class="pa-phase-col">
+                <div class="pa-phase-title">
+                  <span class="pa-phase-badge">3</span>
+                  <h3>Triển khai &amp; Vận hành</h3>
+                </div>
+                <a class="pa-tool-item" href="#a-tools">
+                  <div><strong>Lộ trình 10 bước</strong><small>Từ khảo sát mặt bằng đến khai trương</small></div>
+                  <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#d91424" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </a>
+                <a class="pa-tool-item" href="#a-tools">
+                  <div><strong>Checklist chuẩn bị</strong><small>Các đầu việc cụ thể trước ngày mở cửa</small></div>
+                  <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#d91424" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </a>
+                <a class="pa-tool-item" href="#a-tools">
+                  <div><strong>Sổ quản trị cửa hàng</strong><small>Theo dõi dòng tiền, hàng hóa &amp; SOP</small></div>
+                  <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#d91424" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           PHƯƠNG ÁN B: APP-LIKE WORKSPACE
+      ====================================================== -->
+      <section class="opt-panel pb" id="opt-b">
+        <div class="pb-shell">
+          <aside class="pb-sidebar">
+            <div class="pb-logo">
+              <img src="assets/images/brand-logo.webp" alt="OHMEE" />
+              <div>
+                <b>Sổ OHMEE</b>
+                <span>Workspace Đầu Tư</span>
+              </div>
+            </div>
+
+            <div class="pb-progress-box">
+              <div class="pb-progress-top">
+                <span>Tiến độ chuẩn bị</span>
+                <span>2 / 4 bước</span>
+              </div>
+              <div class="pb-progress-bar"><i></i></div>
+            </div>
+
+            <div class="pb-nav-group">
+              <div class="pb-nav-label">Khởi đầu</div>
+              <button class="pb-nav-btn active" type="button">Tổng quan &amp; Mô hình</button>
+              <button class="pb-nav-btn" type="button">Kiến thức nhượng quyền</button>
+              <button class="pb-nav-btn" type="button">Business Coach (35%)</button>
+            </div>
+
+            <div class="pb-nav-group">
+              <div class="pb-nav-label">Thẩm định</div>
+              <button class="pb-nav-btn" type="button">Đánh giá mức độ sẵn sàng</button>
+              <button class="pb-nav-btn" type="button">Công cụ tài chính</button>
+              <button class="pb-nav-btn" type="button">Lộ trình 10 bước</button>
+            </div>
+
+            <div class="pb-nav-group">
+              <div class="pb-nav-label">Sau khai trương</div>
+              <button class="pb-nav-btn" type="button">Sổ quản trị cửa hàng</button>
+              <button class="pb-nav-btn" type="button">Checklist &amp; FAQ</button>
+            </div>
+          </aside>
+
+          <div class="pb-main">
+            <div class="pb-topbar">
+              <div class="pb-breadcrumb">Sổ OHMEE / <strong>Tổng quan &amp; So sánh mô hình</strong></div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span style="font-size:12px;color:#64748b;">Chuyển nhanh mọi công cụ chỉ với 1 chạm</span>
+                <button class="pa-btn" style="padding:8px 14px;font-size:13px;" type="button">Hỏi Trợ lý AI</button>
+              </div>
+            </div>
+
+            <div class="pb-content">
+              <div class="pb-welcome">
+                <div>
+                  <h2>Chào mừng đến Không gian làm chủ OHMEE</h2>
+                  <p>Không cần quay lại trang chủ để đổi công cụ. Mọi hồ sơ đánh giá, bài học Coach và bảng tính tài chính được đồng bộ ngay tại đây.</p>
+                </div>
+                <button class="pa-btn" type="button">Làm bài đánh giá ngay</button>
+              </div>
+
+              <div class="pb-kpi-row">
+                <div class="pb-kpi"><span>Hệ thống Meiyijia</span><strong>40.000+</strong></div>
+                <div class="pb-kpi"><span>Danh mục SKU</span><strong>2.530+</strong></div>
+                <div class="pb-kpi"><span>Hoa hồng tham chiếu</span><strong>15–28%</strong></div>
+                <div class="pb-kpi"><span>Suất đầu tư Café mẫu</span><strong>1,85 tỷ</strong></div>
+              </div>
+
+              <div class="pb-workspace-grid">
+                <div class="pb-card">
+                  <h3>4 Mô hình cửa hàng OHMEE</h3>
+                  <div class="pb-model-list">
+                    <div class="pb-model-mini">
+                      <img src="assets/images/model-go.jpg" alt="OHMEE GO" />
+                      <div><b>OHMEE GO</b><small>Kiosk linh hoạt · Vốn tối ưu</small></div>
+                    </div>
+                    <div class="pb-model-mini">
+                      <img src="assets/images/model-express.jpg" alt="OHMEE Express" />
+                      <div><b>OHMEE Express</b><small>Tiện lợi tốc độ · Khu dân cư</small></div>
+                    </div>
+                    <div class="pb-model-mini">
+                      <img src="assets/images/model-cafe.jpg" alt="OHMEE Café" />
+                      <div><b>OHMEE Café</b><small>F&amp;B + Bán lẻ · Trải nghiệm</small></div>
+                    </div>
+                    <div class="pb-model-mini">
+                      <img src="assets/images/model-mart.jpg" alt="OHMEE Mart" />
+                      <div><b>OHMEE Mart</b><small>Siêu thị mini · Diện tích lớn</small></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pb-card">
+                  <h3>Mô phỏng nhanh (Café)</h3>
+                  <div class="pb-sim-row">
+                    <div class="pb-sim-box">
+                      <span>Doanh số ước tính / ngày</span>
+                      <strong>29.000.000 đ</strong>
+                    </div>
+                    <div class="pb-sim-box" style="background:#f8fafc;border-color:#e2e8f0;">
+                      <span style="color:#475569;">Thu nhập gộp dự kiến (20%)</span>
+                      <strong style="color:#0f172a;">174 tr / tháng</strong>
+                    </div>
+                    <button class="pa-btn ghost" style="width:100%;" type="button">Mở bảng tính chi tiết →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           PHƯƠNG ÁN C: WARM RETAIL & CAFÉ EDITORIAL
+      ====================================================== -->
+      <section class="opt-panel pc" id="opt-c">
+        <header class="pc-header">
+          <div class="pc-container pc-header-inner">
+            <div class="pc-brand">
+              <img src="assets/images/brand-logo.webp" alt="OHMEE" />
+              <div>
+                <b>Sổ OHMEE</b>
+                <span>Không gian làm chủ · F&amp;B &amp; Retail</span>
+              </div>
+            </div>
+            <nav class="pc-nav">
+              <a href="#c-hero">Câu chuyện</a>
+              <a href="#c-models">4 Mô hình</a>
+              <a href="#c-models">Business Coach</a>
+              <a href="#c-models">Tài chính</a>
+            </nav>
+            <a class="pc-btn" href="#c-models">Mở sổ của tôi</a>
+          </div>
+        </header>
+
+        <div class="pc-container">
+          <div class="pc-hero" id="c-hero">
+            <div>
+              <span class="pc-tag">OHMEE × BEEOK · Ấm áp &amp; Thực tế</span>
+              <h1>Từ ý tưởng quán đầu tiên đến cửa hàng vận hành bài bản</h1>
+              <p>
+                Kết hợp tinh thần bán lẻ hiện đại của Meiyijia và trải nghiệm F&amp;B gần gũi. Sổ OHMEE đồng hành từ khảo sát mặt bằng, chọn mô hình đến ngày khai trương.
+              </p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <a class="pc-btn" href="#c-models">Chọn mô hình phù hợp</a>
+                <a class="pc-btn warm" href="#c-models">Ước tính vốn đầu tư</a>
+              </div>
+            </div>
+
+            <div class="pc-photo-collage">
+              <img src="assets/images/showcase-dining-space.webp" alt="Không gian OHMEE" />
+              <div class="pc-photo-stack">
+                <img src="assets/images/showcase-kiosk-go.webp" alt="Kiosk GO" />
+                <img src="assets/images/showcase-cafe-facade.webp" alt="Mặt tiền Café" />
+              </div>
+            </div>
+          </div>
+
+          <div class="pc-models" id="c-models">
+            <div class="pc-models-head">
+              <div>
+                <h2>4 Mô hình kinh doanh linh hoạt</h2>
+                <p>Lựa chọn không gian phù hợp với mặt bằng và nguồn vốn của bạn</p>
+              </div>
+              <a class="pc-btn warm" href="#c-models">So sánh bảng thông số →</a>
+            </div>
+
+            <div class="pc-model-grid">
+              <article class="pc-model-card">
+                <img src="assets/images/model-go.jpg" alt="OHMEE GO" />
+                <div class="pc-model-body">
+                  <h3>OHMEE GO</h3>
+                  <p>Mô hình Kiosk tinh gọn tại trạm xăng, tòa nhà văn phòng, khu công nghiệp.</p>
+                  <span class="pc-model-meta">Linh hoạt · Vốn gọn</span>
+                </div>
+              </article>
+              <article class="pc-model-card">
+                <img src="assets/images/model-express.jpg" alt="OHMEE Express" />
+                <div class="pc-model-body">
+                  <h3>OHMEE Express</h3>
+                  <p>Cửa hàng tiện lợi phục vụ nhu cầu thiết yếu hằng ngày tại khu dân cư.</p>
+                  <span class="pc-model-meta">2.530+ SKU chuẩn hóa</span>
+                </div>
+              </article>
+              <article class="pc-model-card">
+                <img src="assets/images/model-cafe.jpg" alt="OHMEE Café" />
+                <div class="pc-model-body">
+                  <h3>OHMEE Café</h3>
+                  <p>Kết hợp đồ uống, thức ăn nhanh và bán lẻ trong không gian trẻ trung.</p>
+                  <span class="pc-model-meta">Tham chiếu ~1,85 tỷ</span>
+                </div>
+              </article>
+              <article class="pc-model-card">
+                <img src="assets/images/model-mart.jpg" alt="OHMEE Mart" />
+                <div class="pc-model-body">
+                  <h3>OHMEE Mart</h3>
+                  <p>Siêu thị mini đầy đủ ngành hàng cho khu đô thị và trục đường lớn.</p>
+                  <span class="pc-model-meta">Quy mô toàn diện</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    const metaData = {
+      a: {
+        title: 'Phương án A: Clean Franchise Funnel',
+        desc: 'Nền sáng sạch, giữ Đỏ OHMEE làm điểm nhấn, gom 10 công cụ theo 3 giai đoạn hành trình nhà đầu tư.',
+        pills: ['Font: Be Vietnam Pro', 'Màu: #FFFDFB + #D91424', 'Không lặp số liệu']
+      },
+      b: {
+        title: 'Phương án B: App-like Workspace',
+        desc: 'Sidebar cố định + thanh tiến độ cá nhân, chuyển nhanh giữa 10 công cụ chỉ với 1 click mà không phải thoát ra.',
+        pills: ['Font: Inter + Be Vietnam Pro', 'Bố cục: Dashboard Shell', 'Tối ưu thao tác nhiều công cụ']
+      },
+      c: {
+        title: 'Phương án C: Warm Retail & Café Editorial',
+        desc: 'Tông kem ấm & nâu hổ phách kết hợp đỏ OHMEE, tôn vinh ảnh thực tế cửa hàng và tạo cảm giác gần gũi.',
+        pills: ['Font: Nunito Sans', 'Màu: #FEF7ED + #92400E + #C81E2B', 'Nhấn mạnh hình ảnh F&B']
+      }
+    };
+
+    const tabs = document.querySelectorAll('.review-tab');
+    const panels = document.querySelectorAll('.opt-panel');
+    const metaTitle = document.getElementById('metaTitle');
+    const metaDesc = document.getElementById('metaDesc');
+    const metaPills = document.getElementById('metaPills');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const opt = tab.dataset.opt;
+        tabs.forEach(t => {
+          const isActive = t === tab;
+          t.classList.toggle('active', isActive);
+          t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        panels.forEach(p => p.classList.toggle('active', p.id === 'opt-' + opt));
+
+        const info = metaData[opt];
+        metaTitle.textContent = info.title;
+        metaDesc.textContent = info.desc;
+        metaPills.innerHTML = info.pills.map(p => `<span class="meta-pill">${p}</span>`).join('');
+      });
+    });
+
+    const vpBtns = document.querySelectorAll('.vp-btn');
+    const previewFrame = document.getElementById('previewFrame');
+    vpBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isMobile = btn.dataset.vp === 'mobile';
+        vpBtns.forEach(b => b.classList.toggle('active', b === btn));
+        previewFrame.classList.toggle('mobile-mode', isMobile);
+      });
+    });
+  </script>
+</body>
+</html>
