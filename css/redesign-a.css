@@ -254,6 +254,7 @@ h1, h2, h3 {
 
 .hero-main h1 span {
   color: var(--red);
+  display: inline-block;
 }
 
 .hero-main .keymessage {

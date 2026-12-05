@@ -39,7 +39,14 @@ function showModule(id, scroll = true) {
 
   if (sub) sub.open = true;
   if (scroll) {
-    requestAnimationFrame(() => (sub || target).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const dest = sub || target;
+        const headerH = document.querySelector('.topbar')?.offsetHeight || 80;
+        const y = dest.getBoundingClientRect().top + window.scrollY - headerH - 12;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      });
+    });
   }
 }
 
