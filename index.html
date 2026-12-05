@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sổ OHMEE 6.1 – Hành trình làm chủ</title>
+<link rel="stylesheet" href="css/main.css"/>
+<link rel="stylesheet" href="css/theme-overrides.css"/>
+<link rel="stylesheet" href="css/coach.css"/>
+<link rel="stylesheet" href="css/owner.css"/>
+</head>
+<body>
+<header class="topbar">
+<div class="container wrap">
+<div class="brand">
+<img alt="OHMEE logo" src="assets/images/brand-logo.webp"/>
+<div>
+<div class="t1">SỔ OHMEE</div>
+<div class="t2">Digital Franchise Companion</div>
+</div>
+</div>
+<nav class="nav">
+<a href="#tongquan">Tổng quan</a>
+<a href="#gallery">Hình ảnh cửa hàng</a>
+<a href="#lotrinh">Lộ trình</a>
+<a href="#coach">Business Coach</a>
+<a href="#hoso">Đánh giá</a>
+<a href="#mohinh">Mô hình</a>
+<a href="#taichinh">Tài chính</a>
+<a href="#faq">FAQ</a>
+<a href="#owner">Quản trị cửa hàng</a>
+</nav>
+<a class="btn" href="#hoso">Mở sổ của tôi</a>
+</div>
+</header>
+<section class="hero" id="tongquan">
+<div class="container hero-grid">
+<div class="hero-main">
+<div class="eyebrow">OHMEE × BEEOK · IMC 2027</div>
+<h1>MỞ SỔ OHMEE – MỞ LỐI LÀM CHỦ</h1>
+<div class="keymessage">OHMEE TRAO TRỌN HÀNH TRANG<br/>VỮNG VÀNG LÀM CHỦ</div>
+<p>Sổ OHMEE là cổng đồng hành số giúp nhà đầu tư đánh giá mức độ phù hợp, hiểu rõ lộ trình nhượng quyền, khám phá mô hình cửa hàng, ước tính hiệu quả tài chính và nhận hướng dẫn tức thời từ trợ lý AI.</p>
+<div class="hero-actions">
+<a class="btn alt" href="#lotrinh">Xem lộ trình 10 bước</a>
+<a class="btn ghost" href="#gallery">Xem hình ảnh cửa hàng</a>
+</div>
+</div>
+<div class="hero-side">
+<div class="showcase" id="showcase">
+<figure class="slide current">
+<img alt="Mặt tiền OHMEE Café" src="assets/images/showcase-cafe-facade.webp"/>
+<figcaption>Mặt tiền OHMEE Café<small>Catalogue OHMEE · 09/2026</small>
+</figcaption>
+</figure>
+<figure class="slide">
+<img alt="Không gian mua sắm và ăn uống" src="assets/images/showcase-dining-space.webp"/>
+<figcaption>Không gian mua sắm và ăn uống<small>Catalogue OHMEE · 09/2026</small>
+</figcaption>
+</figure>
+<figure class="slide">
+<img alt="Khu trải nghiệm F&amp;B" src="assets/images/showcase-fb-experience.webp"/>
+<figcaption>Khu trải nghiệm F&amp;B<small>Catalogue OHMEE · 09/2026</small>
+</figcaption>
+</figure>
+<figure class="slide">
+<img alt="Hệ thống kệ hàng" src="assets/images/showcase-shelving.webp"/>
+<figcaption>Hệ thống kệ hàng<small>Catalogue OHMEE · 09/2026</small>
+</figcaption>
+</figure>
+<figure class="slide">
+<img alt="Phối cảnh bố trí cửa hàng" src="assets/images/showcase-store-layout-3d.webp"/>
+<figcaption>Phối cảnh bố trí cửa hàng<small>Catalogue OHMEE · 09/2026</small>
+</figcaption>
+</figure>
+<figure class="slide">
+<img alt="Phối cảnh kiosk GO" src="assets/images/showcase-kiosk-go.webp"/>
+<figcaption>Phối cảnh kiosk GO<small>Catalogue OHMEE · 09/2026</small>
+</figcaption>
+</figure>
+<figure class="slide">
+<img alt="Kiosk tại trạm xăng" src="assets/images/showcase-kiosk-gas-station.webp"/>
+<figcaption>Kiosk tại trạm xăng<small>Catalogue OHMEE · 09/2026</small>
+</figcaption>
+</figure>
+<figure class="slide">
+<img alt="Mặt đứng kiosk GO" src="assets/images/showcase-kiosk-elevation.webp"/>
+<figcaption>Mặt đứng kiosk GO<small>Catalogue OHMEE · 09/2026</small>
+</figcaption>
+</figure>
+<figure class="slide">
+<img alt="Layout mẫu OHMEE Café" src="assets/images/showcase-cafe-layout.webp"/>
+<figcaption>Layout mẫu OHMEE Café<small>Catalogue OHMEE · 09/2026</small>
+</figcaption>
+</figure>
+<button aria-label="Ảnh trước" class="slide-prev" onclick="moveSlide(-1)">‹</button>
+<button aria-label="Ảnh tiếp theo" class="slide-next" onclick="moveSlide(1)">›</button>
+<div class="slide-dots">
+<button aria-label="Ảnh 1" class="selected" onclick="showSlide(0)">
+</button>
+<button aria-label="Ảnh 2" class="" onclick="showSlide(1)">
+</button>
+<button aria-label="Ảnh 3" class="" onclick="showSlide(2)">
+</button>
+<button aria-label="Ảnh 4" class="" onclick="showSlide(3)">
+</button>
+<button aria-label="Ảnh 5" class="" onclick="showSlide(4)">
+</button>
+<button aria-label="Ảnh 6" class="" onclick="showSlide(5)">
+</button>
+<button aria-label="Ảnh 7" class="" onclick="showSlide(6)">
+</button>
+<button aria-label="Ảnh 8" class="" onclick="showSlide(7)">
+</button>
+<button aria-label="Ảnh 9" class="" onclick="showSlide(8)">
+</button>
+</div>
+</div>
+<div class="card pad">
+<h3 style="margin:0 0 12px">Thông tin nhanh cho nhà đầu tư</h3>
+<div class="stats">
+<div class="stat">
+<div class="n">40.000+</div>
+<div class="l">Cửa hàng Meiyijia</div>
+</div>
+<div class="stat">
+<div class="n">2.530+</div>
+<div class="l">SKU toàn hệ thống</div>
+</div>
+<div class="stat">
+<div class="n">4</div>
+<div class="l">Mô hình cửa hàng</div>
+</div>
+<div class="stat">
+<div class="n">10</div>
+<div class="l">Bước nhượng quyền</div>
+</div>
+</div>
+<p style="margin:14px 0 0;color:var(--muted)">Suất đầu tư tham chiếu cho mô hình Café khoảng <b>1,85 tỷ đồng</b> (chưa VAT). Tài liệu thể hiện cơ chế thu nhập tham chiếu 15–25% và tổng hoàn hoa hồng 25–28% theo từng điều kiện.</p>
+</div>
+<div class="card pad">
+<h3 style="margin:0 0 8px">4 giá trị mà Sổ OHMEE giải quyết</h3>
+<p style="margin:0;color:var(--muted);line-height:1.7">
+<b>1.</b> Giảm bối rối khi mới tìm hiểu nhượng quyền.<br/>
+<b>2.</b> Chuyển kiến thức thành lộ trình hành động cụ thể.<br/>
+<b>3.</b> Giúp nhà đầu tư tự đánh giá mức độ sẵn sàng.<br/>
+<b>4.</b> Cung cấp trợ lý hướng dẫn mô phỏng theo tài liệu.</p>
+</div>
+</div>
+</div>
+</section>
+<div class="container brand-strip">
+<div>
+<b>40.000+</b>
+<span>Cửa hàng Meiyijia</span>
+</div>
+<div>
+<b>2.530+</b>
+<span>SKU toàn hệ thống</span>
+</div>
+<div>
+<b>4</b>
+<span>Mô hình kinh doanh</span>
+</div>
+<div>
+<b>10</b>
+<span>Bước nhượng quyền</span>
+</div>
+</div>
+<section class="section" id="gallery">
+<div class="container">
+<div class="sec-head">
+<h2>Hình ảnh tiệm OHMEE</h2>
+<p>Khám phá không gian, thiết kế và các mô hình cửa hàng từ catalogue OHMEE. Bấm vào ảnh để xem kích thước lớn.</p>
+</div>
+<div class="gallery-grid">
+<div class="gallery-item big">
+<img alt="Nội thất OHMEE" src="assets/images/gallery-interior.jpg"/>
+<div class="cap">Không gian bên trong</div>
+</div>
+<div class="gallery-item">
+<img alt="Mặt tiền OHMEE" src="assets/images/gallery-facade.jpg"/>
+<div class="cap">Mặt tiền cửa hàng</div>
+</div>
+<div class="gallery-item">
+<img alt="Khu ngồi lại OHMEE" src="assets/images/gallery-seating.jpg"/>
+<div class="cap">Khu ngồi lại</div>
+</div>
+<div class="gallery-item">
+<img alt="Kệ hàng OHMEE" src="assets/images/gallery-shelves.jpg"/>
+<div class="cap">Khu hàng hóa</div>
+</div>
+<div class="gallery-item">
+<img alt="Mô hình kiosk OHMEE Express" src="assets/images/gallery-express-kiosk.jpg"/>
+<div class="cap">Phối cảnh kiosk GO</div>
+</div>
+<div class="gallery-item">
+<img alt="Mô hình thực tế OHMEE Express" src="assets/images/gallery-express-real.jpg"/>
+<div class="cap">Phối cảnh tại trạm xăng</div>
+</div>
+<div class="gallery-item">
+<img alt="Phối cảnh 3D Café" src="assets/images/showcase-store-layout-3d.webp"/>
+<div class="cap">Phối cảnh 3D Café</div>
+</div>
+<div class="gallery-item">
+<img alt="Mặt đứng kiosk GO" src="assets/images/showcase-kiosk-elevation.webp"/>
+<div class="cap">Mặt đứng kiosk GO</div>
+</div>
+<div class="gallery-item">
+<img alt="Layout Café mẫu" src="assets/images/showcase-cafe-layout.webp"/>
+<div class="cap">Layout Café mẫu</div>
+</div>
+</div>
+<h3 style="margin-top:32px">Bên trong hệ sinh thái OHMEE</h3>
+<div class="extra-photos">
+<figure>
+<img alt="Không gian trải nghiệm và phục vụ tại cửa hàng" loading="lazy" src="assets/images/coach-store-experience.jpg"/>
+<figcaption>Không gian trải nghiệm và phục vụ tại cửa hàng</figcaption>
+</figure>
+<figure>
+<img alt="Không gian mua sắm" loading="lazy" src="assets/images/coach-shopping-space.jpg"/>
+<figcaption>Không gian mua sắm</figcaption>
+</figure>
+<figure>
+<img alt="Khách hàng trải nghiệm" loading="lazy" src="assets/images/coach-customer-experience.jpg"/>
+<figcaption>Khách hàng trải nghiệm</figcaption>
+</figure>
+<figure>
+<img alt="Đội ngũ OHMEE" loading="lazy" src="assets/images/coach-team.jpg"/>
+<figcaption>Đội ngũ OHMEE</figcaption>
+</figure>
+<figure>
+<img alt="Hoạt động khai trương" loading="lazy" src="assets/images/coach-grand-opening.jpg"/>
+<figcaption>Hoạt động khai trương</figcaption>
+</figure>
+<figure>
+<img alt="Chuỗi cung ứng" loading="lazy" src="assets/images/coach-supply-chain.jpg"/>
+<figcaption>Chuỗi cung ứng</figcaption>
+</figure>
+<figure>
+<img alt="Đào tạo và hỗ trợ vận hành" loading="lazy" src="assets/images/coach-training-ops.jpg"/>
+<figcaption>Đào tạo và hỗ trợ vận hành</figcaption>
+</figure>
+</div>
+<p class="note">Hình ảnh trích từ Brochure OHMEE tháng 10/2026.</p>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<div class="sec-head">
+<h2>Vì sao cần Sổ OHMEE?</h2>
+<p>Khách hàng mục tiêu của OHMEE có vốn và khát vọng làm chủ, nhưng thiếu kinh nghiệm kinh doanh thực tế. Sổ OHMEE đóng vai trò như một người đồng hành số để chuyển khát vọng thành năng lực làm chủ rõ ràng và có lộ trình.</p>
+</div>
+<div class="grid-4">
+<div class="card feature">
+<div class="icon">01</div>
+<h3>Đánh giá mức độ phù hợp</h3>
+<p>Phân loại nhà đầu tư theo vốn, mặt bằng, kinh nghiệm và mục tiêu để gợi ý bước đi tiếp theo.</p>
+</div>
+<div class="card feature">
+<div class="icon">02</div>
+<h3>Lộ trình nhượng quyền rõ ràng</h3>
+<p>Hiển thị đầy đủ các bước từ tư vấn, khảo sát, ký hợp đồng đến vận hành và phát triển.</p>
+</div>
+<div class="card feature">
+<div class="icon">03</div>
+<h3>Hiểu mô hình và chi phí</h3>
+<p>Nhìn nhanh quy mô, vị trí, định vị, suất đầu tư và nhiệm vụ chính của từng mô hình cửa hàng.</p>
+</div>
+<div class="card feature">
+<div class="icon">04</div>
+<h3>AI hướng dẫn tức thời</h3>
+<p>Hỏi – đáp nhanh về vốn, mặt bằng, SOP, quy trình, hồ sơ, mô hình và các câu hỏi khởi đầu.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="lotrinh">
+<div class="container">
+<div class="sec-head">
+<h2>Lộ trình làm chủ chi tiết</h2>
+<p>Bản roadmap kết hợp framework “Mở Sổ – Mở Lối – Mở Tiệm – Mở Tầm” với quy trình nhượng quyền 10 bước từ brochure OHMEE, giúp nhà đầu tư biết mình đang ở đâu và cần làm gì tiếp theo.</p>
+</div>
+<div class="roadmap-wrap">
+<div class="stage-list">
+<div class="stage active">
+<b>Phase 1</b>
+<h4>Mở Sổ</h4>
+<p>Khơi mở khát vọng làm chủ, cung cấp thông tin nền tảng, đánh giá mức độ phù hợp và thu thập nhu cầu đầu tư.</p>
+</div>
+<div class="stage">
+<b>Phase 2</b>
+<h4>Mở Lối</h4>
+<p>Trang bị kiến thức kinh doanh, tư vấn mô hình, làm rõ phương án đầu tư và hướng dẫn chuẩn bị mặt bằng.</p>
+</div>
+<div class="stage">
+<b>Phase 3</b>
+<h4>Mở Tiệm</h4>
+<p>Chuyển đổi từ quan tâm sang hợp tác: khảo sát thực địa, ký kết, thiết kế, đào tạo, thi công và khai trương.</p>
+</div>
+<div class="stage">
+<b>Phase 4</b>
+<h4>Mở Tầm</h4>
+<p>Đồng hành sau khai trương: chuẩn hóa SOP, tối ưu vận hành, marketing địa phương và kế hoạch mở rộng.</p>
+<a class="btn" href="#owner" style="margin-top:12px">Vào khu vực chủ cửa hàng →</a>
+</div>
+</div>
+<div class="card steps-panel">
+<div class="step-grid">
+<div class="step">
+<div class="num">01</div>
+<h4>Tư vấn và đánh giá nhu cầu</h4>
+<p>Thu thập mục tiêu, vốn đầu tư, kinh nghiệm, kỳ vọng và mô hình ưu tiên của khách hàng.</p>
+<small>Output: hồ sơ nhà đầu tư ban đầu</small>
+</div>
+<div class="step">
+<div class="num">02</div>
+<h4>Khảo sát thực địa và phân tích mô hình</h4>
+<p>Đánh giá khu vực, lưu lượng, khả năng khai thác và sự phù hợp giữa mặt bằng với mô hình OHMEE.</p>
+<small>Output: gợi ý mô hình phù hợp</small>
+</div>
+<div class="step">
+<div class="num">03</div>
+<h4>Xác nhận ý định hợp tác</h4>
+<p>Làm rõ mong muốn đầu tư, giải đáp câu hỏi và xác nhận mức độ nghiêm túc của khách hàng.</p>
+<small>Output: ý định hợp tác rõ ràng</small>
+</div>
+<div class="step">
+<div class="num">04</div>
+<h4>Ký kết hợp đồng</h4>
+<p>Hoàn thiện các điều khoản, pháp lý và cơ sở hợp tác chính thức.</p>
+<small>Output: hợp đồng ký thành công</small>
+</div>
+<div class="step">
+<div class="num">05</div>
+<h4>Đánh giá và xác nhận địa điểm</h4>
+<p>Thẩm định cuối cùng về vị trí, khả năng triển khai, diện tích và tính khả thi kinh doanh.</p>
+<small>Output: mặt bằng được phê duyệt</small>
+</div>
+<div class="step">
+<div class="num">06</div>
+<h4>Lập ngân sách đầu tư</h4>
+<p>Xác lập suất đầu tư, hạng mục thi công, thiết bị và kế hoạch dòng tiền sơ bộ.</p>
+<small>Output: kế hoạch đầu tư</small>
+</div>
+<div class="step">
+<div class="num">07</div>
+<h4>Đào tạo và ký phụ lục</h4>
+<p>Trang bị kiến thức vận hành, vai trò đối tác, quyền và nghĩa vụ trước khi đi vào triển khai.</p>
+<small>Output: checklist vận hành</small>
+</div>
+<div class="step">
+<div class="num">08</div>
+<h4>Thiết kế cửa hàng và timeline setup</h4>
+<p>Triển khai bản vẽ 2D/3D, layout trưng bày, quầy vận hành và tiến độ setup.</p>
+<small>Output: layout và timeline setup</small>
+</div>
+<div class="step">
+<div class="num">09</div>
+<h4>Thi công, lắp đặt và đào tạo nhân sự</h4>
+<p>Hoàn thiện cửa hàng, nhập hàng, lắp hệ thống và huấn luyện đội ngũ trước khai trương.</p>
+<small>Output: cửa hàng sẵn sàng vận hành</small>
+</div>
+<div class="step">
+<div class="num">10</div>
+<h4>Khai trương và vận hành</h4>
+<p>Theo dõi SOP, marketing địa phương và chuyển sang giai đoạn tăng trưởng.</p>
+<small>Output: cửa hàng đi vào hoạt động</small>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="coach">
+<div class="container">
+<div class="bc-hero">
+<div>
+<span class="eyebrow">PHASE 2 · MỞ LỐI · MIỄN PHÍ</span>
+<h2>OHMEE Business Coach</h2>
+<p>Huấn luyện kinh doanh và đồng hành khởi nghiệp. Học kiến thức, giải quyết tình huống và chuẩn bị hồ sơ sẵn sàng đầu tư.</p>
+<button class="btn alt" onclick="bcSuggest()">Gợi ý lộ trình theo hồ sơ</button>
+<div class="bc-actions">
+<a class="btn alt" href="#bcOffline">Đăng ký tham gia Offline</a>
+<a class="btn alt" href="#bcDashboard">Theo dõi tiến độ học</a>
+</div>
+</div>
+<img alt="Đào tạo và hỗ trợ vận hành OHMEE" src="assets/images/coach-training-ops.jpg">
+</div>
+<p class="bc-muted">Đăng ký → Gợi ý lộ trình → Học trực tuyến &amp; workshop → Hồ sơ sẵn sàng kinh doanh → Location Match / tư vấn nhượng quyền. Bản demo: gợi ý dựa trên quy tắc, chưa kết nối AI hay hệ thống đăng ký thật.</p>
+<div class="bc-dashboard" id="bcDashboard" style="scroll-margin-top:100px">
+<div class="bc-dash-top">
+<div>
+<span class="tag">HỒ SƠ HỌC TẬP</span>
+<h3>Tiến độ học của tôi</h3>
+</div>
+<div>
+<strong class="bc-big" id="bcTotalPct">0%</strong>
+<span id="bcTotalCount">
+</span>
+</div>
+</div>
+<div class="bc-progress" role="progressbar" aria-label="Tiến độ tổng" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bcTotalBar">
+<i id="bcTotalFill">
+</i>
+</div>
+<p id="bcContinueText" class="bc-muted">
+</p>
+<button class="btn" type="button" id="bcResume">Tiếp tục học</button>
+<div class="bc-dash-grid" id="bcDashTracks">
+</div>
+</div>
+<div class="bc-grid" id="bcTracks">
+</div>
+<div class="bc-panel" id="bcLearning">
+<h3 id="bcTrackTitle">
+</h3>
+<div id="bcSteps">
+</div>
+<p id="bcProgressText">
+</p>
+<div class="bc-progress">
+<i id="bcProgress">
+</i>
+</div>
+<div id="bcLesson">
+</div>
+</div>
+<div class="bc-panel bc-offline" id="bcOffline">
+<span class="tag">BUSINESS COACH · OFFLINE</span>
+<h3>Đăng ký tham gia Workshop trực tiếp</h3>
+<p>Gặp gỡ chuyên viên, thực hành tình huống kinh doanh và trao đổi về kế hoạch đầu tư của bạn.</p>
+<p class="bc-muted">Đây là đăng ký nguyện vọng trong bản demo. Ngày, giờ và địa điểm chính thức chưa được xác nhận; dữ liệu chỉ lưu trên trình duyệt, không gửi tới OHMEE.</p>
+<form id="bcWorkshop">
+<label>Họ và tên<input name="fullname" required maxlength="100" autocomplete="name" placeholder="Nguyễn Văn A">
+</label>
+<label>Số điện thoại<input name="phone" type="tel" required pattern="[0-9+ ()-]{9,16}" autocomplete="tel" placeholder="Số điện thoại liên hệ">
+</label>
+<label>Chủ đề muốn tham gia<select name="topic">
+<option>Tài chính và kế hoạch đầu tư</option>
+<option>Khảo sát mặt bằng</option>
+<option>Quản lý vận hành</option>
+</select>
+</label>
+<label>Khu vực mong muốn<select name="region">
+<option>Hà Nội</option>
+<option>Bắc Ninh</option>
+<option>Hưng Yên</option>
+<option>Hải Phòng</option>
+<option>Khu vực khác</option>
+</select>
+</label>
+<label class="wide">Thời gian thuận tiện<select name="availability">
+<option>Cuối tuần</option>
+<option>Ngày trong tuần</option>
+<option>Linh hoạt</option>
+</select>
+</label>
+<label class="wide consent">
+<input type="checkbox" name="consent" required> Tôi đồng ý lưu thông tin đăng ký trên thiết bị này để trải nghiệm bản demo.</label>
+<button class="btn wide" type="submit">Đăng ký tham gia Offline (demo)</button>
+</form>
+<div id="bcWorkshopStatus" role="status" class="bc-offline-summary" hidden>
+</div>
+<div class="bc-actions" id="bcOfflineActions" hidden>
+<button type="button" class="btn alt" id="bcCancelOffline">Hủy đăng ký đã lưu</button>
+</div>
+</div>
+<div class="bc-panel">
+<h3>Business Readiness Profile</h3>
+<div id="bcProfile">
+</div>
+<div class="bc-actions">
+<button class="btn" onclick="bcExport()">Xuất hồ sơ học tập</button>
+<a class="btn alt" href="#hoso">Đánh giá hồ sơ / nhu cầu mặt bằng</a>
+<a class="btn alt" href="#taichinh">Mô phỏng tài chính</a>
+</div>
+<p class="bc-muted">Tiến độ học không phải kết quả thẩm định đầu tư. Các bài tập dùng số liệu giả định, không phải dữ liệu doanh thu thật của OHMEE.</p>
+</div>
+</div>
+</section>
+<section class="section" id="hoso">
+<div class="container">
+<div class="sec-head">
+<h2>Đánh giá mức độ sẵn sàng</h2>
+<p>Nhà đầu tư chỉ mất chưa đến 2 phút để mở hồ sơ, nhận gợi ý lộ trình phù hợp và biết mình nên bắt đầu từ đâu.</p>
+</div>
+<div class="profile-layout">
+<div class="card form-card">
+<div class="form-grid">
+<div>
+<label>Họ và tên</label>
+<input id="name" placeholder="Ví dụ: Nguyễn Minh Anh"/>
+</div>
+<div>
+<label>Khu vực quan tâm</label>
+<select id="areaSelect">
+<option>Hà Nội</option>
+<option>Hải Phòng</option>
+<option>Bắc Ninh</option>
+<option>Hưng Yên</option>
+<option>Quảng Ninh</option>
+</select>
+</div>
+<div>
+<label>Nguồn vốn dự kiến</label>
+<select id="capital">
+<option>Dưới 1,1 tỷ đồng</option>
+<option selected="">1,1–1,5 tỷ đồng</option>
+<option>Trên 1,5 tỷ đồng</option>
+</select>
+</div>
+<div>
+<label>Kinh nghiệm kinh doanh</label>
+<select id="exp">
+<option>Chưa từng làm chủ</option>
+<option>Đã từng kinh doanh nhỏ</option>
+<option>Có kinh nghiệm bán lẻ / F&amp;B</option>
+</select>
+</div>
+<div>
+<label>Tình trạng mặt bằng</label>
+<select id="site">
+<option>Chưa có mặt bằng</option>
+<option>Đã có mặt bằng</option>
+</select>
+</div>
+<div>
+<label>Mục tiêu chính</label>
+<select id="goal">
+<option>Xây dựng sự nghiệp riêng</option>
+<option>Khai thác mặt bằng sẵn có</option>
+<option>Tăng thu nhập và đầu tư dài hạn</option>
+</select>
+</div>
+</div>
+<label style="margin-top:14px">Ghi chú thêm</label>
+<textarea id="noteBox" placeholder="Ví dụ: quan tâm mô hình gần trường học / trạm xăng / khu văn phòng...">
+</textarea>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
+<button class="btn" onclick="generateProfile()">Phân tích hồ sơ</button>
+<button class="btn ghost" onclick="fillDemo()">Điền dữ liệu demo</button>
+</div>
+<div class="note">Kết quả dùng để demo định hướng hành trình đầu tư, không thay thế tư vấn nhượng quyền chính thức.</div>
+</div>
+<div class="card result-card" id="profileResult">
+<span class="tag">Gợi ý cá nhân hóa</span>
+<h3>Bạn đang ở giai đoạn “Mở Sổ”</h3>
+<p class="subtle">Hãy nhập thông tin ở bên trái để hệ thống gợi ý lộ trình và mô hình phù hợp.</p>
+<ul>
+<li>Sổ OHMEE sẽ xác định ưu tiên về mô hình, kiến thức còn thiếu và bước hành động tiếp theo.</li>
+<li>Kết quả sẽ liên kết trực tiếp với phần mô hình cửa hàng và công cụ tài chính bên dưới.</li>
+<li>Bạn cũng có thể mở chatbot AI để được hướng dẫn tức thời.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="mohinh">
+<div class="container">
+<div class="sec-head">
+<h2>4 mô hình cửa hàng OHMEE</h2>
+<p>Dữ liệu tóm lược theo catalogue và brochure, giúp nhà đầu tư đối chiếu nhanh giữa diện tích, định vị, địa điểm điển hình và mục tiêu vận hành của từng mô hình.</p>
+</div>
+<div class="model-cards">
+<div class="card model">
+<figure class="model-visual">
+<img alt="OHMEE GO" src="assets/images/model-go.jpg"/>
+<figcaption>Brochure OHMEE · trang 5</figcaption>
+</figure>
+<span class="badge">18–36 m²</span>
+<h3>OHMEE GO</h3>
+<p>Cửa hàng tiện lợi siêu nhanh, siêu gần.</p>
+<ul>
+<li>Phù hợp vị trí lưu lượng cao.</li>
+<li>Trọng tâm đồ ăn liền, mua nhanh – đi nhanh.</li>
+<li>Gợi ý cho trạm metro, trường học, trạm xăng.</li>
+</ul>
+<button class="btn" onclick="pickModel('GO')">Chọn mô hình</button>
+</div>
+<div class="card model">
+<figure class="model-visual">
+<img alt="OHMEE Express" src="assets/images/model-express.jpg"/>
+<figcaption>Brochure OHMEE · trang 5</figcaption>
+</figure>
+<span class="badge">30–60 m²</span>
+<h3>OHMEE EXPRESS</h3>
+<p>Cửa hàng tiện lợi nhanh dẫn đầu về đồ ăn tươi.</p>
+<ul>
+<li>Phù hợp khu dân cư, CBD, trạm xăng.</li>
+<li>Mạnh về nhu cầu tiện lợi tức thì.</li>
+<li>Phù hợp nhà đầu tư muốn cửa hàng có nhân viên.</li>
+</ul>
+<button class="btn" onclick="pickModel('EXPRESS')">Chọn mô hình</button>
+</div>
+<div class="card model">
+<figure class="model-visual">
+<img alt="OHMEE Café" src="assets/images/model-cafe.jpg"/>
+<figcaption>Brochure OHMEE · trang 5</figcaption>
+</figure>
+<span class="badge">80–120 m²</span>
+<h3>OHMEE CAFÉ</h3>
+<p>Trọng tâm nhượng quyền, ăn uống và trải nghiệm.</p>
+<ul>
+<li>Phù hợp khu thương mại, văn phòng, du lịch.</li>
+<li>Kết hợp hàng tiện ích và khu ngồi lại.</li>
+<li>Suất đầu tư tham chiếu khoảng 1,85 tỷ đồng.</li>
+</ul>
+<button class="btn" onclick="pickModel('CAFÉ')">Chọn mô hình</button>
+</div>
+<div class="card model">
+<figure class="model-visual">
+<img alt="OHMEE Mart" src="assets/images/model-mart.jpg"/>
+<figcaption>Phối cảnh trong IMC Proposal · trang 8</figcaption>
+</figure>
+<span class="badge">200 m²+</span>
+<h3>OHMEE MART</h3>
+<p>Siêu thị cộng đồng cho cuộc sống gia đình.</p>
+<ul>
+<li>Phù hợp khu dân cư lớn và khách mua sắm gia đình.</li>
+<li>Danh mục hàng hóa rộng, thiên về nhu yếu phẩm.</li>
+<li>Thích hợp cho mặt bằng lớn và khu cộng đồng.</li>
+</ul>
+<button class="btn" onclick="pickModel('MART')">Chọn mô hình</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="taichinh">
+<div class="container calc-layout">
+<div>
+<div class="sec-head" style="margin-bottom:14px">
+<h2>Công cụ tài chính minh họa</h2>
+<p>Tính nhanh dòng tiền tham chiếu theo giả định. Công cụ này giúp người mới hiểu cửa hàng cần bán thế nào, chi phí ra sao và khoảng cách tới điểm hoàn vốn.</p>
+</div>
+<div class="card calc-card">
+<div class="form-grid">
+<div>
+<label>Mô hình đang xét</label>
+<select id="calcModel" onchange="presetModel()">
+<option>OHMEE CAFÉ</option>
+<option>OHMEE EXPRESS</option>
+<option>OHMEE GO</option>
+<option>OHMEE MART</option>
+</select>
+</div>
+<div>
+<label>Hoa hồng / thu nhập tham chiếu (%)</label>
+<input id="commissionInput" max="30" min="10" oninput="calcFinance()" type="number" value="20"/>
+</div>
+</div>
+<label style="margin-top:14px">Doanh số trung bình / ngày (triệu đồng): <b id="salesLabel">29</b>
+</label>
+<input class="range" id="salesRange" max="60" min="10" oninput="syncLabel('salesLabel',this.value);calcFinance()" type="range" value="29"/>
+<label style="margin-top:14px">Tiền thuê / tháng (triệu đồng): <b id="rentLabel">25</b>
+</label>
+<input class="range" id="rentRange" max="60" min="5" oninput="syncLabel('rentLabel',this.value);calcFinance()" type="range" value="25"/>
+<label style="margin-top:14px">Nhân sự / tháng (triệu đồng): <b id="staffLabel">35</b>
+</label>
+<input class="range" id="staffRange" max="80" min="8" oninput="syncLabel('staffLabel',this.value);calcFinance()" type="range" value="35"/>
+<label style="margin-top:14px">Chi phí khác / tháng (triệu đồng): <b id="otherLabel">12</b>
+</label>
+<input class="range" id="otherRange" max="35" min="3" oninput="syncLabel('otherLabel',this.value);calcFinance()" type="range" value="12"/>
+<div class="note">Lưu ý: đây là công cụ mô phỏng khái niệm, chưa bao gồm VAT, thuế, khấu hao, lãi vay, hao hụt hay chi phí bất thường.</div>
+</div>
+</div>
+<div class="card calc-card">
+<h3 style="margin-top:0">Kết quả tham chiếu</h3>
+<div class="metric-grid">
+<div class="metric">
+<div class="label">Doanh số tháng</div>
+<div class="value" id="mRevenue">870tr</div>
+</div>
+<div class="metric">
+<div class="label">Thu nhập theo tỷ lệ</div>
+<div class="value" id="mIncome">174tr</div>
+</div>
+<div class="metric">
+<div class="label">Chi phí vận hành</div>
+<div class="value" id="mCost">72tr</div>
+</div>
+<div class="metric">
+<div class="label">Chênh lệch còn lại</div>
+<div class="value" id="mRemain">102tr</div>
+</div>
+</div>
+<div style="margin-top:18px;padding:16px;border-radius:18px;background:#fff6f6;border:1px solid #ffe0e0">
+<div class="label" style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase">Góc nhìn hoàn vốn tham chiếu</div>
+<div id="paybackText" style="font-size:26px;font-weight:800;color:var(--red);margin-top:8px">~18,1 tháng</div>
+<p class="subtle" style="margin:8px 0 0">Dựa trên giả định tổng suất đầu tư 1,85 tỷ cho OHMEE CAFÉ. Các mô hình khác cần báo giá riêng. Kết quả không phải cam kết hoàn vốn.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<div class="sec-head">
+<h2>Checklist hành động cho nhà đầu tư</h2>
+<p>Giúp khách hàng cảm thấy kế hoạch không còn mơ hồ. Mỗi bước làm xong sẽ tiến gần hơn tới cửa hàng thật.</p>
+</div>
+<div class="timeline">
+<div class="item">
+<div class="dot">✓</div>
+<div>
+<h4>Xác định mục tiêu đầu tư</h4>
+<p>Bạn muốn tự chủ tài chính, khai thác mặt bằng hay phát triển một sự nghiệp riêng? Đây là nền tảng để chọn mô hình phù hợp.</p>
+</div>
+</div>
+<div class="item">
+<div class="dot">✓</div>
+<div>
+<h4>Chuẩn bị 3 đầu vào quan trọng</h4>
+<p>Vốn đầu tư, địa điểm tiềm năng và thời gian dành cho việc vận hành. Ba yếu tố này quyết định bước đi tiếp theo.</p>
+</div>
+</div>
+<div class="item">
+<div class="dot">✓</div>
+<div>
+<h4>Hiểu trách nhiệm hai bên</h4>
+<p>Nhà đầu tư phụ trách mặt bằng, đầu tư và vận hành; OHMEE hỗ trợ thương hiệu, hàng hóa, hệ thống, đào tạo và marketing.</p>
+</div>
+</div>
+<div class="item">
+<div class="dot">✓</div>
+<div>
+<h4>Nhờ AI hoặc tư vấn viên hướng dẫn</h4>
+<p>Nếu còn mơ hồ về SOP, vốn, mô hình, mặt bằng hoặc timeline nhượng quyền, trợ lý AI sẽ gợi ý câu trả lời nhanh 24/7.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="owner">
+<div class="container">
+<div class="owner-banner">
+<div>
+<div class="eyebrow">PHASE 04 · MỞ TẦM</div>
+<h2>Sổ quản trị cửa hàng</h2>
+<p>Đồng hành sau khai trương: quản lý dòng tiền, hàng hóa, đội ngũ và chất lượng vận hành.</p>
+<span class="demo-tag">DỮ LIỆU DEMO · Không kết nối POS thực tế</span>
+</div>
+<img alt="Hoạt động cửa hàng OHMEE" src="assets/images/coach-store-experience.jpg"/>
+</div>
+<div class="owner-shell">
+<div class="owner-top">
+<div>
+<b>OHMEE Café · Cửa hàng mẫu</b>
+<div class="note">Dữ liệu minh họa · lưu trên trình duyệt</div>
+</div>
+<button class="btn ghost" onclick="ownerExport()">Xuất báo cáo JSON</button>
+</div>
+<div class="owner-tabs" id="ownerTabs">
+</div>
+<div id="ownerContent">
+</div>
+<div class="owner-hint" id="ownerHint">
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container">
+<div class="sec-head">
+<h2>Câu hỏi thường gặp</h2>
+<p>Những câu hỏi mà nhà đầu tư mới thường băn khoăn trước khi đưa ra quyết định.</p>
+</div>
+<div class="faq">
+<details open="">
+<summary>Tôi chưa có kinh nghiệm kinh doanh, có thể bắt đầu không?</summary>
+<p>Có. Đây chính là vai trò của Sổ OHMEE: dẫn dắt từ giai đoạn hiểu mô hình, đánh giá mặt bằng, chuẩn bị hồ sơ đến tiếp cận SOP và lộ trình vận hành. OHMEE cũng có cơ chế đào tạo và hỗ trợ triển khai.</p>
+</details>
+<details>
+<summary>Tôi cần bao nhiêu vốn để bắt đầu?</summary>
+<p>Với mô hình Café mẫu, catalogue tham chiếu tổng suất đầu tư khoảng 1,85 tỷ đồng (chưa VAT). Tùy mô hình, diện tích, địa điểm và phương án setup, con số thực tế có thể khác.</p>
+</details>
+<details>
+<summary>Tôi đã có mặt bằng thì lợi thế là gì?</summary>
+<p>Bạn có thể rút ngắn thời gian khảo sát và đẩy nhanh bước thẩm định mô hình. Tuy nhiên, mặt bằng vẫn cần được đánh giá về lưu lượng, định vị khu vực và mức độ phù hợp với mô hình cửa hàng.</p>
+</details>
+<details>
+<summary>Hoa hồng / cơ chế thu nhập được hiểu như thế nào?</summary>
+<p>Tài liệu OHMEE thể hiện cơ chế thu nhập theo tỷ lệ trên doanh số thuần. Catalogue ghi khoảng 15–25%; brochure nhấn mạnh tổng mức hoàn hoa hồng 25–28% bao gồm trợ cấp/thưởng SOP. Con số chính thức sẽ phụ thuộc hợp đồng cuối cùng.</p>
+</details>
+</div>
+</div>
+</section>
+<footer class="footer">
+<div class="container footer-card">
+<div>
+<h3 style="margin:0 0 8px;font-size:26px;letter-spacing:-.8px">Sổ OHMEE – từ cảm hứng đến hành động</h3>
+<p style="margin:0;color:var(--muted);max-width:740px;line-height:1.7">Một hành trình đồng hành từ ý tưởng kinh doanh đến vận hành cửa hàng. Prototype IMC 2027 của nhóm BEEOK, không phải website chính thức của OHMEE.</p>
+</div>
+<div class="contacts">
+<div class="pill">🌐 www.ohmee.vn</div>
+<div class="pill">☎ Hotline nhượng quyền</div>
+<div class="pill">🤖 Trợ lý demo</div>
+</div>
+</div>
+</footer>
+<div class="chat-launcher" id="chatLauncher" onclick="toggleChat()">
+<img alt="Mascot chatbot" src="assets/images/mascot-ai.webp"/>
+<div class="txt">
+<b>AI Hướng dẫn OHMEE</b>
+<span>Bấm để bắt đầu trò chuyện</span>
+</div>
+</div>
+<div class="chatbox" id="chatbox">
+<div class="chat-head">
+<div class="left">
+<img alt="AI mascot" src="assets/images/mascot-ai.webp"/>
+<div>
+<h4>Trợ lý Sổ OHMEE</h4>
+<p>Trợ lý mô phỏng · Vốn, mô hình, lộ trình</p>
+</div>
+</div>
+<button onclick="toggleChat()" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer">×</button>
+</div>
+<div class="chat-messages" id="chatMessages">
+</div>
+<div class="quick">
+<button onclick="sendQuick('Tôi nên bắt đầu từ đâu?')">Bắt đầu từ đâu?</button>
+<button onclick="sendQuick('Mô hình nào phù hợp?')">Chọn mô hình</button>
+<button onclick="sendQuick('Cần bao nhiêu vốn?')">Vốn đầu tư</button>
+<button onclick="sendQuick('Lộ trình nhượng quyền?')">Lộ trình</button>
+</div>
+<div class="chat-input">
+<input id="chatInput" onkeydown="if(event.key==='Enter') handleChat()" placeholder="Hỏi trợ lý về vốn, mặt bằng, SOP, mô hình..."/>
+<button onclick="handleChat()">Gửi</button>
+</div>
+</div>
+<script src="js/app.js">
+</script>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+<button aria-label="Đóng ảnh">×</button>
+<img alt="Ảnh cửa hàng phóng lớn" id="largePhoto"/>
+</div>
+<script src="js/slideshow.js">
+</script>
+<script src="js/owner-dashboard.js">
+</script>
+<script src="js/business-coach.js">
+</script>
+</body>
+</html>

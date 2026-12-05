@@ -1,0 +1,150 @@
+#coach {
+  scroll-margin-top:100px
+}
+
+.bc-dashboard {
+  margin:20px 0;
+  padding:24px;
+  background:white;
+  border:1px solid #eadbd7;
+  border-radius:22px;
+  box-shadow:var(--shadow)
+}
+
+.bc-dashboard h3 {
+  margin:0 0 12px
+}
+
+.bc-dash-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap
+}
+
+.bc-big {
+  font-size:34px;
+  color:var(--red);
+  font-weight:900
+}
+
+.bc-dash-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:18px
+}
+
+.bc-dash-item {
+  border:1px solid #f0dfdf;
+  border-radius:14px;
+  padding:14px;
+  background:#fffafa
+}
+
+.bc-dash-item h4 {
+  margin:0 0 8px
+}
+
+.bc-dash-item ul {
+  padding-left:0;
+  list-style:none;
+  margin:10px 0;
+  font-size:13px
+}
+
+.bc-dash-item li {
+  padding:5px 0;
+  display:flex;
+  gap:8px;
+  align-items:baseline
+}
+
+.bc-dash-item li span {
+  color:#666
+}
+
+.bc-dash-item li.done span {
+  color:#187747
+}
+
+.bc-dash-item button {
+  font:inherit;
+  font-size:12px;
+  cursor:pointer;
+  color:var(--red-dark);
+  border:0;
+  background:none;
+  text-align:left;
+  padding:0
+}
+
+.bc-offline {
+  scroll-margin-top:110px
+}
+
+.bc-offline form {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px
+}
+
+.bc-offline label {
+  display:grid;
+  gap:5px;
+  font-size:14px;
+  font-weight:700
+}
+
+.bc-offline input,.bc-offline select {
+  width:100%;
+  min-width:0;
+  border:1px solid #e9d4d4;
+  border-radius:10px;
+  padding:12px;
+  font:inherit;
+  background:#fff
+}
+
+.bc-offline .wide {
+  grid-column:1/-1
+}
+
+.bc-offline .consent {
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  font-weight:400
+}
+
+.bc-offline .consent input {
+  width:auto;
+  margin-top:4px
+}
+
+.bc-offline-summary {
+  background:#fff4f0;
+  border-radius:12px;
+  padding:14px;
+  margin-top:14px;
+  white-space:pre-line
+}
+
+.bc-hero .bc-actions {
+  margin-top:12px
+}
+
+.bc-dash-item .bc-progress {
+  margin:8px 0
+}
+
+@media(max-width:720px) {
+  .bc-dash-grid,.bc-offline form {
+    grid-template-columns:1fr
+  }
+  .bc-dashboard {
+    padding:16px
+  }
+  
+}
