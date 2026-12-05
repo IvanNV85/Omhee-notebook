@@ -29,11 +29,18 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, .brand .t1, .btn {
+h1,
+h2,
+h3,
+h4,
+.brand .t1,
+.btn {
   font-family: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   text-wrap: balance;
 }
 
@@ -43,7 +50,10 @@ h1, h2, h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
@@ -330,7 +340,7 @@ h1, h2, h3 {
   box-shadow: 0 6px 24px rgba(23, 33, 45, 0.04);
 }
 
-.brand-strip > div {
+.brand-strip>div {
   padding: 4px 8px;
 }
 
@@ -501,12 +511,93 @@ h1, h2, h3 {
   flex-shrink: 0;
 }
 
+/* ================= CHÍNH SÁCH NHƯỢNG QUYỀN (#chinhsach) ================= */
+.policy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.policy-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--line);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.policy-card:hover {
+  border-color: #fecdd3;
+  transform: translateY(-2px);
+}
+
+.policy-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.policy-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--soft);
+  border: 1px solid #fecdd3;
+  color: var(--red);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.policy-kpi {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 2px;
+}
+
+.policy-head h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--text);
+}
+
+.policy-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.policy-cta {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.policy-cta .note {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .policy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ================= RESPONSIVE ================= */
 @media (max-width: 1024px) {
+
   .hero-grid,
   .funnel-phases {
     grid-template-columns: 1fr;
   }
+
   .brand-strip {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -516,18 +607,22 @@ h1, h2, h3 {
   .nav {
     display: none;
   }
+
   .mobile-menu-btn {
     display: inline-flex;
   }
+
   .topbar-actions .btn {
     padding: 9px 13px;
     font-size: 13px;
   }
+
   .showcase,
   .showcase .slide img {
     min-height: 260px;
     height: 260px;
   }
+
   .brand-strip {
     grid-template-columns: repeat(2, 1fr);
     padding: 16px;
