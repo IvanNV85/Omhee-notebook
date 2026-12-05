@@ -36,7 +36,7 @@
     <p>${
       n===3?'Đã hoàn thành lộ trình đang chọn. Bước tiếp theo: đánh giá nguồn lực và đăng ký tư vấn.':'Tiếp tục bài học và bài tập để hoàn thiện hồ sơ học tập.'
     }
-    </p>`;renderDashboard();renderOffline();}window.bcSelect=t=>{store.track=t;store.lesson=0;save();render();$('bcLearning').scrollIntoView({behavior:'smooth'})};window.bcOpen=j=>{store.lesson=j;save();render()};window.bcSuggest=()=>{let site=$('site')?.selectedOptions[0]?.textContent||'',goal=$('goal')?.selectedOptions[0]?.textContent||'',exp=$('exp')?.selectedOptions[0]?.textContent||'';bcSelect(/Đã có mặt bằng|Khai thác mặt bằng/.test(site+' '+goal)?1:/Có kinh nghiệm|Đã từng kinh doanh/.test(exp)?2:0)
+    </p>`;renderDashboard();renderOffline();}window.bcSelect=t=>{store.track=t;store.lesson=0;save();render();coachView('bcLearning')};window.bcOpen=j=>{store.lesson=j;save();render()};window.bcSuggest=()=>{let site=$('site')?.selectedOptions[0]?.textContent||'',goal=$('goal')?.selectedOptions[0]?.textContent||'',exp=$('exp')?.selectedOptions[0]?.textContent||'';bcSelect(/Đã có mặt bằng|Khai thác mặt bằng/.test(site+' '+goal)?1:/Có kinh nghiệm|Đã từng kinh doanh/.test(exp)?2:0)
   };
   window.bcCheck=()=>{
     let a=document.querySelector('input[name=bcQuiz]:checked'),i=store.track*3+store.lesson,l=lessons[i];
@@ -88,9 +88,7 @@
       store.lesson=i%3;
       save();
       render();
-      $('bcLearning').scrollIntoView({
-        behavior:'smooth'
-      })
+      coachView('bcLearning')
     };
     function renderOffline(){
       const w=store.workshop;

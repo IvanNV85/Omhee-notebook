@@ -83,7 +83,7 @@ function generateProfile(){
   const site=document.getElementById('site').value;
   const goal=document.getElementById('goal').value;
   const area=document.getElementById('areaSelect').value;
-  let stage='Mở Sổ';
+  let stage='Chuẩn bị kiến thức';
   let model='OHMEE EXPRESS';
   let reasons=[];
   let next=[];
@@ -103,13 +103,13 @@ function generateProfile(){
 
   }
   if(exp==='Chưa từng làm chủ'){
-    stage='Mở Sổ';
+    stage='Chuẩn bị kiến thức';
     reasons.push('Bạn cần bổ sung kiến thức vận hành trước khi bước sang triển khai.');
     next.push('Hoàn thành phần Business Coach cơ bản về vốn, mặt bằng và SOP.');
 
   }
   else {
-    stage='Mở Lối';
+    stage='Đánh giá đầu tư';
     reasons.push('Bạn đã có trải nghiệm ban đầu nên có thể đi nhanh sang bước chọn mô hình.');
     next.push('Làm việc với tư vấn viên để thẩm định mô hình và khu vực.');
 
