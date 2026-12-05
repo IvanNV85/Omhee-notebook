@@ -1,0 +1,150 @@
+.knowledge-group {
+  margin:14px 0;
+  background:white;
+  border:1px solid #e8d9d4;
+  border-radius:16px;
+  overflow:hidden
+}
+
+.knowledge-group>summary {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:18px;
+  font-weight:800;
+  cursor:pointer;
+  color:#a90619;
+  list-style:none
+}
+
+.knowledge-group>summary span {
+  font-size:12px;
+  color:#666;
+  font-weight:400
+}
+
+.knowledge-group-body {
+  padding:0 16px 16px
+}
+
+.knowledge-check {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:12px;
+  font-weight:700;
+  color:#a90619
+}
+
+.knowledge-status {
+  margin:16px 0
+}
+
+.knowledge-status .bc-progress {
+  margin-top:10px
+}
+
+.finance-module .calc-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  padding:0 18px 18px;
+  gap:16px;
+  align-items:start
+}
+
+.finance-module .calc-layout>* {
+  min-width:0
+}
+
+.finance-module .sec-head {
+  display:block
+}
+
+.finance-module .sec-head h2 {
+  font-size:23px
+}
+
+.finance-module .calc-card {
+  min-width:0;
+  padding:18px
+}
+
+.finance-module .form-grid {
+  grid-template-columns:minmax(0,1fr)
+}
+
+.finance-module .form-grid label,.finance-field label {
+  display:block;
+  font-weight:700;
+  font-size:14px;
+  margin-bottom:8px
+}
+
+.finance-field {
+  margin-top:18px
+}
+
+.finance-module .metric-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr))
+}
+
+.finance-module .metric {
+  min-width:0;
+  padding:12px
+}
+
+.finance-module .metric .value,#paybackText {
+  overflow-wrap:anywhere;
+  font-size:clamp(18px,2.2vw,27px)!important
+}
+
+.finance-module input,.finance-module select {
+  max-width:100%;
+  min-width:0
+}
+
+.knowledge-group .roadmap-wrap {
+  grid-template-columns:minmax(0,1fr)
+}
+
+.knowledge-group .stage-list {
+  position:static
+}
+
+@media(max-width:900px) {
+  .finance-module .calc-layout {
+    grid-template-columns:minmax(0,1fr)
+  }
+  
+}
+
+@media(max-width:480px) {
+  .finance-module .calc-layout {
+    padding:0 8px 12px
+  }
+  .finance-module .calc-card {
+    padding:12px
+  }
+  .finance-module .metric-grid {
+    grid-template-columns:minmax(0,1fr)
+  }
+  .knowledge-group-body {
+    padding:0 8px 10px
+  }
+  .knowledge-group>summary {
+    padding:12px;
+    flex-wrap:wrap
+  }
+  
+}
+
+.bc-offline-track {
+  margin-top:9px!important;
+  white-space:normal;
+  text-align:center
+}
+
+.bc-track .btn {
+  max-width:calc(100% - 32px);
+  white-space:normal
+}
