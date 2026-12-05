@@ -225,8 +225,10 @@ h1, h2, h3 {
   overflow: visible;
 }
 
-.hero-main::before {
+.hero-main::before,
+.hero-main::after {
   display: none;
+  content: none;
 }
 
 .hero-main .eyebrow {
