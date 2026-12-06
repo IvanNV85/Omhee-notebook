@@ -1936,12 +1936,9 @@
       </div>
     </div>
   </footer>
-  <div class="chat-launcher" id="chatLauncher" onclick="toggleChat()">
-    <img alt="Mascot chatbot" src="assets/images/mascot-ai.webp" />
-    <div class="txt">
-      <b>AI Hướng dẫn OHMEE</b>
-      <span>Bấm để bắt đầu trò chuyện</span>
-    </div>
+  <div class="chat-launcher" id="chatLauncher" role="button" tabindex="0" aria-label="Mở trợ lý AI OHMEE" onclick="toggleChat()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChat();}">
+    <div class="thought-cloud">Hỏi <span>OHMEE AI</span></div>
+    <img alt="Mascot trợ lý AI OHMEE" src="assets/images/mascot-ai-cutout.png" />
   </div>
   <div class="chatbox" id="chatbox">
     <div class="chat-head">
